@@ -7,16 +7,19 @@ Run from the project root:
     streamlit run app.py
 """
 
+import os
+os.environ["KERAS_BACKEND"] = "torch"
+
 import json
 import tempfile
 from collections import Counter
 from pathlib import Path
 
 import cv2
+import keras
 import numpy as np
 import pandas as pd
 import streamlit as st
-import keras
 from ultralytics import YOLO
 
 YOLO_PATH = Path("models/yolo/best.pt")
