@@ -38,7 +38,7 @@ def load_models():
     yolo = YOLO(str(YOLO_PATH))
     cnn, class_names = None, []
     if CNN_PATH.exists() and CLASSES_PATH.exists():
-        cnn = keras.models.load_model(str(CNN_PATH))
+        cnn = keras.models.load_model(str(CNN_PATH), compile=False)
         class_names = json.loads(CLASSES_PATH.read_text(encoding="utf-8"))
     return yolo, cnn, class_names
 
@@ -77,7 +77,7 @@ def analyze_frame(frame_bgr, yolo, cnn, class_names, conf_thresh, use_cnn):
                 valid_idxs.append(idx)
 
         if crops:
-            preds = cnn(np.stack(crops), training=False).numpy()
+            preds = cnn.predict(np.stack(crops), verbose=0)
             for idx, prob in zip(valid_idxs, preds):
                 vehicle_labels[idx] = class_names[int(np.argmax(prob))]
 
