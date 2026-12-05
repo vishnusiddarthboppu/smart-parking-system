@@ -1,0 +1,8 @@
+streamlit
+ultralytics
+tensorflow-cpu
+keras
+opencv-python-headless
+numpy
+pandas
+pillow
