@@ -8,6 +8,7 @@
 
 An end-to-end computer vision web application that detects empty and occupied parking bays directly from overhead camera imagery and classifies parked vehicles by type. Built with **YOLOv8**, **TensorFlow / Keras (MobileNetV2)**, **OpenCV**, and **Streamlit**.
 
+**Live Demo:** https://smart-parking-occupancy.streamlit.app/
 ---
 
 ## Problem Statement & Objectives
